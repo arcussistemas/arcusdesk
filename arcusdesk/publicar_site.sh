@@ -30,19 +30,30 @@ baixar() { # asset do release, nome publicado
 }
 
 TAM_WIN=$(baixar "arcusdesk-$VERSAO-x86_64.exe" ArcusDesk.exe)
-TAM_MAC_ARM=$(baixar "arcusdesk-$VERSAO-aarch64.dmg" ArcusDesk-Mac-Apple.dmg)
-TAM_MAC_INTEL=$(baixar "arcusdesk-$VERSAO-x86_64.dmg" ArcusDesk-Mac-Intel.dmg)
-echo "Windows $TAM_WIN, Mac Apple $TAM_MAC_ARM, Mac Intel $TAM_MAC_INTEL"
+ARQUIVOS="ArcusDesk.exe"
+# O Mac entra quando os dois .dmg existirem no release; até lá a página sai só com o Windows.
+ASSETS=$(gh release view "arcusdesk-$VERSAO" -R "$REPO" --json assets --jq '.assets[].name')
+if grep -qx "arcusdesk-$VERSAO-aarch64.dmg" <<<"$ASSETS" && grep -qx "arcusdesk-$VERSAO-x86_64.dmg" <<<"$ASSETS"; then
+  TAM_MAC_ARM=$(baixar "arcusdesk-$VERSAO-aarch64.dmg" ArcusDesk-Mac-Apple.dmg)
+  TAM_MAC_INTEL=$(baixar "arcusdesk-$VERSAO-x86_64.dmg" ArcusDesk-Mac-Intel.dmg)
+  ARQUIVOS="$ARQUIVOS ArcusDesk-Mac-Apple.dmg ArcusDesk-Mac-Intel.dmg"
+  echo "Windows $TAM_WIN, Mac Apple $TAM_MAC_ARM, Mac Intel $TAM_MAC_INTEL"
+  cp "$SITE/index.html" "$TMP/base.html"
+else
+  TAM_MAC_ARM=x; TAM_MAC_INTEL=x
+  echo "Windows $TAM_WIN (Mac ainda não está no release: página sai só com Windows)"
+  perl -0777 -pe 's/[ \t]*<!--MAC-->.*?<!--\/MAC-->\n?//gs' "$SITE/index.html" > "$TMP/base.html"
+fi
 
-(cd "$TMP/download" && shasum -a 256 ArcusDesk.exe ArcusDesk-Mac-Apple.dmg ArcusDesk-Mac-Intel.dmg > SHA256SUMS)
+(cd "$TMP/download" && shasum -a 256 $ARQUIVOS > SHA256SUMS)
 sed -e "s/__TAM_WIN__/$TAM_WIN/g" -e "s/__TAM_MAC_ARM__/$TAM_MAC_ARM/g" \
     -e "s/__TAM_MAC_INTEL__/$TAM_MAC_INTEL/g" -e "s/__VERSAO__/$VERSAO/g" \
-    "$SITE/index.html" > "$TMP/index.html"
+    "$TMP/base.html" > "$TMP/index.html"
 if grep -q "__" "$TMP/index.html"; then echo "ERRO: marcador sem preencher no index.html" >&2; exit 1; fi
 cp "$SITE/logo.png" "$SITE/icone.png" "$SITE/favicon.png" "$TMP/"
 
 ssh "$HOST" "set -e; B=/root/backup_arcusdesk_site_\$(date +%Y%m%d_%H%M); mkdir -p \$B; cp -a $DESTINO/. \$B/; echo backup=\$B; install -d -m 755 $DESTINO/download"
 scp -q "$TMP/index.html" "$TMP/logo.png" "$TMP/icone.png" "$TMP/favicon.png" "$HOST:$DESTINO/"
-scp -q "$TMP/download/"* "$HOST:$DESTINO/download/"
+(cd "$TMP/download" && scp -q $ARQUIVOS SHA256SUMS "$HOST:$DESTINO/download/")
 ssh "$HOST" "chmod 644 $DESTINO/*.* $DESTINO/download/*; rm -rf $DESTINO/previa $DESTINO/logo.svg; cd $DESTINO/download && sha256sum -c SHA256SUMS"
 echo "Publicado: https://desk.arcus.com.br"

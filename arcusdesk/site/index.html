@@ -161,10 +161,12 @@ footer { grid-column: 1 / -1; font-size: 14px; }
 
     <a class="botao" id="principal" href="download/ArcusDesk.exe">Baixar para Windows <small>__TAM_WIN__</small></a>
     <p class="detalhe" id="detalhe">Versão __VERSAO__, Windows 10 ou mais novo. Não precisa instalar.</p>
+    <!--MAC-->
     <p class="outro" id="outro">Usa Mac? Baixe para <a href="download/ArcusDesk-Mac-Apple.dmg">chip Apple</a> (__TAM_MAC_ARM__) ou <a href="download/ArcusDesk-Mac-Intel.dmg">Intel</a> (__TAM_MAC_INTEL__).</p>
+    <!--/MAC-->
 
     <ol class="passos">
-      <li><b>Baixe e abra o ArcusDesk</b><span>No Windows, abra o arquivo baixado: ele roda direto. No Mac, arraste o ArcusDesk para Aplicativos e abra.</span></li>
+      <li><b>Baixe e abra o ArcusDesk</b><span>Abra o arquivo baixado. No Windows ele roda direto, sem instalação.<!--MAC--> No Mac, arraste o ArcusDesk para Aplicativos e abra.<!--/MAC--></span></li>
       <li><b>Passe o ID e a senha ao técnico</b><span>Eles aparecem na janela do ArcusDesk, como no exemplo ao lado.</span></li>
       <li><b>Pronto, o técnico conecta</b><span>Você vê tudo o que ele faz e pode encerrar a qualquer momento.</span></li>
     </ol>
@@ -178,6 +180,7 @@ footer { grid-column: 1 / -1; font-size: 14px; }
         </ol>
         <p>O aviso aparece porque o programa é novo. O ArcusDesk é da Arcus Sistemas e só conecta no servidor da Arcus.</p>
       </details>
+      <!--MAC-->
       <details>
         <summary>No Mac: o programa não abre ou o técnico não vê a tela</summary>
         <ol>
@@ -191,6 +194,7 @@ footer { grid-column: 1 / -1; font-size: 14px; }
         <summary>Meu Mac é chip Apple ou Intel?</summary>
         <p>Clique no menu <b>Apple</b> e em <b>Sobre Este Mac</b>. Se aparecer <b>Chip</b> (Apple M1, M2, M3...), baixe a versão chip Apple. Se aparecer <b>Processador</b> (Intel), baixe a versão Intel.</p>
       </details>
+      <!--/MAC-->
       <details>
         <summary>Deixar instalado para o suporte acessar sempre</summary>
         <p>Se o suporte acessa este computador com frequência, combine com o técnico. Na janela do ArcusDesk, clique em <b>Instalar</b>. Ele passa a abrir junto com o computador.</p>
@@ -219,6 +223,7 @@ footer { grid-column: 1 / -1; font-size: 14px; }
 
   <footer>Arcus Sistemas</footer>
 </main>
+<!--MAC-->
 <script>
 /* No Mac, o botão principal passa a ser o do Mac (chip Apple; a versão Intel fica no link). */
 if (/Macintosh|Mac OS X/.test(navigator.userAgent) && !/iPhone|iPad/.test(navigator.userAgent)) {
@@ -230,5 +235,6 @@ if (/Macintosh|Mac OS X/.test(navigator.userAgent) && !/iPhone|iPad/.test(naviga
   document.getElementById('outro').innerHTML = 'Mac com Intel? <a href="download/ArcusDesk-Mac-Intel.dmg">Baixe a versão Intel</a> (__TAM_MAC_INTEL__). Usa Windows? <a href="download/ArcusDesk.exe">Baixe para Windows</a>.';
 }
 </script>
+<!--/MAC-->
 </body>
 </html>
