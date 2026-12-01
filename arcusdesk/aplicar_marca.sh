@@ -46,7 +46,28 @@ cp "$I/win_256.png"  res/128x128@2x.png
 cp "$I/mac_1024.png" res/mac-icon.png
 cp "$I/icon.svg"     flutter/assets/icon.svg
 cp "$I/AppIcon.icns" flutter/macos/Runner/AppIcon.icns
-echo "ok  ícones"
+# Logo no topo da janela (loadLogo procura assets/logo.png e, no tema escuro, assets/logo_dark.png).
+cp "$I/logo_app.png"      flutter/assets/logo.png
+cp "$I/logo_app_dark.png" flutter/assets/logo_dark.png
+echo "ok  ícones e logos"
+
+# Identidade Arcus: o azul do RustDesk vira o laranja Arcus (#F1613A).
+C=flutter/lib/common.dart
+troca "$C" 'static const Color accent = Color\(0xFF0071FF\);'   'static const Color accent = Color(0xFFF1613A);'
+troca "$C" 'static const Color accent50 = Color\(0x770071FF\);' 'static const Color accent50 = Color(0x77F1613A);'
+troca "$C" 'static const Color accent80 = Color\(0xAA0071FF\);' 'static const Color accent80 = Color(0xAAF1613A);'
+troca "$C" 'static const Color idColor = Color\(0xFF00B6F0\);'  'static const Color idColor = Color(0xFFF1613A);'
+troca "$C" 'static const Color button = Color\(0xFF2C8CFF\);'   'static const Color button = Color(0xFFF1613A);'
+troca "$C" '  return Color\(0xFF2C8CFF\);\n\}'                  '  return Color(0xFFF1613A);
+}'
+troca "$C" 'primary: Colors\.blue, secondary: accent'           'primary: accent, secondary: accent'
+troca "$C" 'primary: Colors\.blue,\n      secondary: accent,'   'primary: accent,
+      secondary: accent,'
+troca flutter/lib/desktop/pages/server_page.dart 'Color\(0xff00bfe1\),' 'Color(0xffF1613A),'
+troca flutter/lib/desktop/pages/server_page.dart 'Color\(0xff0071ff\),' 'Color(0xffD64E28),'
+
+# Sem o "Desenvolvido por RustDesk" (a AGPL exige o código aberto, que está no GitHub, não a frase).
+troca "$C" 'if \(bind\.mainGetBuildinOption\(key: "hide-powered-by-me"\) == .Y.\) \{' 'if (true) {'
 
 # macOS: o código procura /Applications/<APP_NAME>.app, então o bundle tem que ter o mesmo nome.
 troca flutter/macos/Runner/Configs/AppInfo.xcconfig 'PRODUCT_NAME = RustDesk' \
