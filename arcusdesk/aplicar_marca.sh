@@ -77,7 +77,7 @@ troca "$C" 'if \(bind\.mainGetBuildinOption\(key: "hide-powered-by-me"\) == .Y.\
 troca flutter/macos/Runner/Configs/AppInfo.xcconfig 'PRODUCT_NAME = RustDesk' \
   "PRODUCT_NAME = $ARCUSDESK_NOME"
 troca flutter/macos/Runner/Configs/AppInfo.xcconfig 'PRODUCT_COPYRIGHT = [^\n]*' \
-  "PRODUCT_COPYRIGHT = ArcusDesk, da Arcus Sistemas, baseado no RustDesk (AGPL-3.0)"
+  "PRODUCT_COPYRIGHT = ArcusDesk, da Arcus Tecnologia, baseado no RustDesk (AGPL-3.0)"
 troca flutter/macos/Runner.xcodeproj/project.pbxproj 'PRODUCT_BUNDLE_IDENTIFIER = com\.carriez\.rustdesk;' \
   "PRODUCT_BUNDLE_IDENTIFIER = $ARCUSDESK_BUNDLE_MAC;"
 troca flutter/macos/Runner.xcodeproj/project.pbxproj 'RustDesk\.app' "$ARCUSDESK_NOME.app"

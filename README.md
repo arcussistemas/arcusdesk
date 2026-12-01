@@ -1,6 +1,6 @@
 # ArcusDesk
 
-**ArcusDesk** is the remote desktop tool used by Arcus Sistemas support, a rebranded fork of
+**ArcusDesk** is the remote desktop tool used by Arcus Tecnologia support, a rebranded fork of
 RustDesk (AGPL-3.0) that connects to the Arcus server. Download: <https://arcusdesk.com.br>
 
 - What changes from RustDesk and how it is built: [`arcusdesk/LEIA-ME.md`](arcusdesk/LEIA-ME.md)

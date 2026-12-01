@@ -4,7 +4,7 @@ Free code signing provided by [SignPath.io](https://about.signpath.io), certific
 
 ## Project
 
-ArcusDesk is a remote desktop application used by Arcus Sistemas support staff to help its
+ArcusDesk is a remote desktop application used by Arcus Tecnologia support staff to help its
 customers, with the customer's explicit permission (the customer gives the ID and one-time
 password shown on screen, and can end the session at any time). It is a visible GitHub fork of
 [RustDesk](https://github.com/rustdesk/rustdesk) (AGPL-3.0), which publishes signed builds.
@@ -34,6 +34,6 @@ authentication on GitHub and on SignPath.
 This program will not transfer any information to other networked systems unless specifically
 requested by the user or the person installing or operating it.
 
-When a remote session is started, ArcusDesk connects only to the Arcus Sistemas server
+When a remote session is started, ArcusDesk connects only to the Arcus Tecnologia server
 (`desk.arcus.com.br`), which brokers and relays the connection between the two computers. The
 server does not record the screen, keyboard, or files of the session.

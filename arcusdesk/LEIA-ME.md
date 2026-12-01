@@ -1,6 +1,6 @@
 # ArcusDesk
 
-Acesso remoto da Arcus Sistemas. É o RustDesk (AGPL-3.0, https://github.com/rustdesk/rustdesk)
+Acesso remoto da Arcus Tecnologia. É o RustDesk (AGPL-3.0, https://github.com/rustdesk/rustdesk)
 com a marca Arcus e apontando para o servidor próprio da Arcus. Este repositório é público
 por exigência da licença AGPL.
 
