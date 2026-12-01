@@ -45,6 +45,19 @@ cp "$I/win_128.png"  res/128x128.png
 cp "$I/win_256.png"  res/128x128@2x.png
 cp "$I/mac_1024.png" res/mac-icon.png
 cp "$I/icon.svg"     flutter/assets/icon.svg
+cp "$I/AppIcon.icns" flutter/macos/Runner/AppIcon.icns
 echo "ok  ícones"
+
+# macOS: o código procura /Applications/<APP_NAME>.app, então o bundle tem que ter o mesmo nome.
+troca flutter/macos/Runner/Configs/AppInfo.xcconfig 'PRODUCT_NAME = RustDesk' \
+  "PRODUCT_NAME = $ARCUSDESK_NOME"
+troca flutter/macos/Runner/Configs/AppInfo.xcconfig 'PRODUCT_COPYRIGHT = [^\n]*' \
+  "PRODUCT_COPYRIGHT = ArcusDesk, da Arcus Sistemas, baseado no RustDesk (AGPL-3.0)"
+troca flutter/macos/Runner.xcodeproj/project.pbxproj 'PRODUCT_BUNDLE_IDENTIFIER = com\.carriez\.rustdesk;' \
+  "PRODUCT_BUNDLE_IDENTIFIER = $ARCUSDESK_BUNDLE_MAC;"
+troca flutter/macos/Runner.xcodeproj/project.pbxproj 'RustDesk\.app' "$ARCUSDESK_NOME.app"
+troca flutter/macos/Runner.xcodeproj/xcshareddata/xcschemes/Runner.xcscheme 'BuildableName = "RustDesk\.app"' \
+  "BuildableName = \"$ARCUSDESK_NOME.app\""
+troca build.py 'Release/RustDesk\.app/Contents/MacOS/' "Release/$ARCUSDESK_NOME.app/Contents/MacOS/"
 
 echo "Marca $ARCUSDESK_NOME aplicada (servidor $ARCUSDESK_SERVIDOR)."
