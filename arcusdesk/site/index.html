@@ -36,8 +36,10 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--grafite); outl
 /* Topo */
 .topo { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
 .topo img { height: 44px; display: block; }
-.topo a.codigo { font-size: 14px; color: var(--cinza); text-decoration: none; }
-.topo a.codigo:hover { color: var(--grafite); }
+.zap { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; background: var(--branco); border: 1px solid var(--linha); color: var(--grafite); font-size: 15px; text-decoration: none; transition: border-color .15s ease; }
+.zap:hover { border-color: #25D366; }
+.zap svg { width: 20px; height: 20px; color: #25D366; flex: none; }
+.zap b { font-weight: 600; }
 
 /* Painel principal: o ícone ampliado */
 .painel {
@@ -154,6 +156,8 @@ details[open] summary::after { transform: rotate(45deg); }
 details ol, details p { margin: 0 0 18px; color: #3A3B3F; font-size: 16px; }
 details ol { padding-left: 22px; }
 details li { margin-bottom: 4px; }
+.ajuda { margin: 28px 0 0; font-size: 17px; }
+.ajuda a { color: var(--brasa); font-weight: 600; text-underline-offset: 3px; }
 
 footer { margin-top: 96px; padding: 28px 0 40px; border-top: 1px solid var(--linha); font-size: 14px; color: var(--cinza); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; }
 footer a { color: var(--cinza); }
@@ -168,6 +172,7 @@ footer a:hover { color: var(--grafite); }
 }
 @media (max-width: 480px) {
   .miolo { padding: 0 14px; }
+  .zap b { display: none; }
   .botao { width: 100%; justify-content: center; font-size: 18px; padding: 18px 16px; gap: 10px; }
   .topo img { height: 36px; }
 }
@@ -181,7 +186,7 @@ footer a:hover { color: var(--grafite); }
 <div class="miolo">
   <header class="topo">
     <img src="logo.png?v=__REV__" alt="Arcus Tecnologia">
-    <a class="codigo" href="https://github.com/arcussistemas/arcusdesk">Código aberto</a>
+    <a class="zap" href="https://wa.me/553496951756" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3c.2-.6.2-1.1.2-1.3-.1-.1-.3-.2-.5-.3Z"/></svg>Suporte no WhatsApp <b>(34) 9695-1756</b></a>
   </header>
 
   <main>
@@ -286,12 +291,13 @@ footer a:hover { color: var(--grafite); }
         <summary>Deixar instalado para o suporte acessar sempre</summary>
         <p>Se o suporte acessa este computador com frequência, combine com o técnico e clique em <b>Instalar</b> na janela do ArcusDesk. Ele passa a abrir junto com o computador, sem precisar de alguém do lado.</p>
       </details>
+      <p class="ajuda">Ficou com dúvida? Chame o suporte no <a href="https://wa.me/553496951756" target="_blank" rel="noopener">WhatsApp (34) 9695-1756</a>.</p>
     </section>
   </main>
 
   <footer>
-    <span>ArcusDesk · Arcus Tecnologia</span>
-    <span><a href="https://github.com/arcussistemas/arcusdesk">Código aberto (AGPL-3.0)</a> · <a href="https://github.com/arcussistemas/arcusdesk/blob/arcusdesk/CODE_SIGNING_POLICY.md">Code signing policy</a> · Free code signing provided by <a href="https://about.signpath.io">SignPath.io</a>, certificate by <a href="https://signpath.org">SignPath Foundation</a></span>
+    <span>ArcusDesk · Arcus Tecnologia LTDA · CNPJ 03.683.003/0001-65 · WhatsApp <a href="https://wa.me/553496951756" target="_blank" rel="noopener">(34) 9695-1756</a></span>
+    <span><a href="https://github.com/arcussistemas/arcusdesk/blob/arcusdesk/CODE_SIGNING_POLICY.md">Code signing policy</a> · Free code signing provided by <a href="https://about.signpath.io">SignPath.io</a>, certificate by <a href="https://signpath.org">SignPath Foundation</a></span>
   </footer>
 </div>
 <!--MAC-->
