@@ -50,10 +50,10 @@ sed -e "s/__TAM_WIN__/$TAM_WIN/g" -e "s/__TAM_MAC_ARM__/$TAM_MAC_ARM/g" \
     -e "s/__TAM_MAC_INTEL__/$TAM_MAC_INTEL/g" -e "s/__VERSAO__/$VERSAO/g" -e "s/__REV__/$(date +%Y%m%d%H%M)/g" \
     "$TMP/base.html" > "$TMP/index.html"
 if grep -q "__" "$TMP/index.html"; then echo "ERRO: marcador sem preencher no index.html" >&2; exit 1; fi
-cp "$SITE/logo.png" "$SITE/icone.png" "$SITE/favicon.png" "$TMP/"
+cp "$SITE/logo.png" "$SITE/icone.png" "$SITE/favicon.png" "$SITE/og.jpg" "$TMP/"
 
 ssh "$HOST" "set -e; B=/root/backup_arcusdesk_site_\$(date +%Y%m%d_%H%M); mkdir -p \$B; cp -a $DESTINO/. \$B/; echo backup=\$B; install -d -m 755 $DESTINO/download"
-scp -q "$TMP/index.html" "$TMP/logo.png" "$TMP/icone.png" "$TMP/favicon.png" "$HOST:$DESTINO/"
+scp -q "$TMP/index.html" "$TMP/logo.png" "$TMP/icone.png" "$TMP/favicon.png" "$TMP/og.jpg" "$HOST:$DESTINO/"
 (cd "$TMP/download" && scp -q $ARQUIVOS SHA256SUMS "$HOST:$DESTINO/download/")
 ssh "$HOST" "chmod 644 $DESTINO/*.* $DESTINO/download/*; rm -rf $DESTINO/previa $DESTINO/logo.svg; cd $DESTINO/download && sha256sum -c SHA256SUMS"
 echo "Publicado: https://arcusdesk.com.br"
