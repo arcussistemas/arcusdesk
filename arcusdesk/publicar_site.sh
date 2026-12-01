@@ -47,7 +47,7 @@ fi
 
 (cd "$TMP/download" && shasum -a 256 $ARQUIVOS > SHA256SUMS)
 sed -e "s/__TAM_WIN__/$TAM_WIN/g" -e "s/__TAM_MAC_ARM__/$TAM_MAC_ARM/g" \
-    -e "s/__TAM_MAC_INTEL__/$TAM_MAC_INTEL/g" -e "s/__VERSAO__/$VERSAO/g" \
+    -e "s/__TAM_MAC_INTEL__/$TAM_MAC_INTEL/g" -e "s/__VERSAO__/$VERSAO/g" -e "s/__REV__/$(date +%Y%m%d%H%M)/g" \
     "$TMP/base.html" > "$TMP/index.html"
 if grep -q "__" "$TMP/index.html"; then echo "ERRO: marcador sem preencher no index.html" >&2; exit 1; fi
 cp "$SITE/logo.png" "$SITE/icone.png" "$SITE/favicon.png" "$TMP/"

@@ -4,176 +4,261 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ArcusDesk | Acesso remoto do suporte Arcus</title>
-<meta name="description" content="Baixe o ArcusDesk para o suporte da Arcus Tecnologia acessar o seu computador com a sua permissão.">
-<link rel="icon" href="favicon.png">
+<meta name="description" content="Baixe o ArcusDesk para o suporte da Arcus Tecnologia acessar o seu computador com a sua permissão. Windows e Mac.">
+<meta name="theme-color" content="#F1613A">
+<link rel="icon" href="favicon.png?v=__REV__">
+<link rel="apple-touch-icon" href="icone.png?v=__REV__">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root {
+  --pessego: #FF9A6A;
   --laranja: #F1613A;
-  --tinta: #262019;
-  --grafite: #4A4B4F;
-  --papel: #FFFEFB;
-  --papel-sombra: #8A7F6E;
-  --traco: #D9D3C7;
-  --sans: 'Archivo', system-ui, sans-serif;
-  --mono: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
+  --brasa: #E03E26;
+  --grafite: #1E1F22;
+  --cinza: #6B6C70;
+  --nevoa: #F2F3F5;
+  --linha: #DFE1E5;
+  --branco: #FFFFFF;
+  --titulo: 'Bricolage Grotesque', system-ui, sans-serif;
+  --texto: 'Instrument Sans', system-ui, sans-serif;
+  --visor: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+  --degrade: linear-gradient(180deg, var(--pessego) 0%, var(--laranja) 45%, var(--brasa) 100%);
 }
 * { box-sizing: border-box; }
-html, body { background: var(--papel); }
-body { border-top: 10px solid var(--laranja); }
-body { margin: 0; color: var(--tinta); font: 400 17px/1.5 var(--sans); }
-.pagina {
-  max-width: 1160px;
-  margin: 0 auto;
-  padding: 64px 32px 72px;
+html { background: var(--nevoa); }
+body { margin: 0; color: var(--grafite); font: 400 17px/1.55 var(--texto); -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--grafite); outline-offset: 3px; border-radius: 6px; }
+.miolo { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+/* Topo */
+.topo { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
+.topo img { height: 44px; display: block; }
+.topo a.codigo { font-size: 14px; color: var(--cinza); text-decoration: none; }
+.topo a.codigo:hover { color: var(--grafite); }
+
+/* Painel principal: o ícone ampliado */
+.painel {
+  position: relative;
+  background: var(--degrade);
+  border-radius: 44px;
+  color: var(--branco);
+  padding: 64px 64px 72px;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 420px;
-  gap: 72px;
-  align-items: start;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  gap: 48px;
+  align-items: center;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 30px 60px -30px rgba(224,62,38,.55);
+  overflow: hidden;
 }
-.marca { display: block; width: 180px; margin-bottom: 40px; }
-h1 span { color: var(--laranja); }
+.painel::before {
+  content: "";
+  position: absolute; inset: 0;
+  background: radial-gradient(120% 70% at 20% 0%, rgba(255,255,255,.22), transparent 60%);
+  pointer-events: none;
+}
+.selo { display: flex; align-items: center; gap: 14px; margin-bottom: 26px; }
+.selo img { width: 64px; height: 64px; border-radius: 15px; box-shadow: 0 8px 18px rgba(120,30,10,.35); }
+.selo span { font: 700 22px/1 var(--titulo); letter-spacing: -.01em; }
 h1 {
   margin: 0 0 18px;
-  font-size: clamp(48px, 7.4vw, 96px);
-  line-height: .9;
-  font-weight: 900;
-  font-stretch: 125%;
+  font: 800 clamp(36px, 4.6vw, 56px)/1 var(--titulo);
   letter-spacing: -.035em;
+  text-wrap: balance;
 }
-.lead { margin: 0 0 36px; font-size: 20px; max-width: 30ch; }
+.lead { margin: 0 0 34px; font-size: 20px; line-height: 1.45; max-width: 30ch; color: rgba(255,255,255,.92); }
 .botao {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 22px 26px;
-  background: var(--laranja);
-  color: #fff;
-  border-radius: 6px;
-  font-size: 22px;
-  font-weight: 700;
+  display: inline-flex; align-items: center; gap: 14px;
+  padding: 18px 26px 18px 22px;
+  background: var(--branco); color: var(--brasa);
+  border-radius: 16px;
+  font: 700 20px/1 var(--texto);
   text-decoration: none;
-  transition: transform .12s ease;
+  box-shadow: 0 10px 24px -8px rgba(110,25,8,.55);
+  transition: transform .15s ease, box-shadow .15s ease;
 }
-.botao:hover { transform: translateY(-2px); background: #DF532D; }
-.botao:active { transform: translateY(1px); }
-.botao small { font: 400 14px var(--mono); white-space: nowrap; }
-.detalhe { margin: 12px 0 0; font-size: 15px; }
-.outro { margin: 4px 0 0; font-size: 15px; color: var(--grafite); }
-.outro a { color: var(--tinta); font-weight: 700; }
-a:focus-visible, summary:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; }
-.botao:focus-visible { outline-color: var(--tinta); }
-.detalhe, .legenda { color: var(--grafite); }
+.botao:hover { transform: translateY(-2px); box-shadow: 0 16px 30px -10px rgba(110,25,8,.6); }
+.botao:active { transform: translateY(0); }
+.botao:focus-visible { outline: 3px solid var(--branco); outline-offset: 4px; }
+.botao svg { width: 22px; height: 22px; flex: none; }
+.botao span { white-space: nowrap; }
+.botao small { font: 500 14px/1 var(--visor); color: var(--cinza); margin-left: 4px; }
+.detalhe { margin: 16px 0 0; font-size: 15px; color: rgba(255,255,255,.88); }
+.outro { margin: 6px 0 0; font-size: 15px; color: rgba(255,255,255,.88); }
+.outro a { color: var(--branco); font-weight: 600; text-underline-offset: 3px; }
 
-.passos { list-style: none; margin: 40px 0 0; padding: 0; counter-reset: passo; }
+/* A janela do ArcusDesk, como o cliente vai ver */
+.janela {
+  position: relative;
+  background: var(--branco);
+  color: var(--grafite);
+  border-radius: 18px;
+  box-shadow: 0 40px 80px -24px rgba(90,20,5,.55), 0 0 0 1px rgba(255,255,255,.4);
+  overflow: hidden;
+  transform: rotate(-2deg);
+  animation: chega .7s cubic-bezier(.2,.8,.2,1) both .15s;
+}
+@keyframes chega { from { opacity: 0; transform: translateY(24px) rotate(-2deg); } to { opacity: 1; transform: translateY(0) rotate(-2deg); } }
+.barra { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--linha); font-size: 13px; font-weight: 600; color: var(--cinza); }
+.barra i { width: 11px; height: 11px; border-radius: 50%; background: var(--linha); }
+.barra i:first-child { background: #FF6159; } .barra i:nth-child(2) { background: #FFBD2E; } .barra i:nth-child(3) { background: #28C941; }
+.barra span { margin-left: 8px; }
+.tela { padding: 26px 28px 22px; }
+.rotulo { margin: 0; font-size: 13px; color: var(--cinza); }
+.id { margin: 2px 0 16px; font: 700 clamp(30px, 3.6vw, 44px)/1.1 var(--visor); color: var(--laranja); letter-spacing: .02em; }
+.senha { margin: 2px 0 0; font: 700 24px/1.2 var(--visor); }
+.dica { margin: 20px 0 0; padding: 12px 14px; background: var(--nevoa); border-radius: 10px; font-size: 14px; }
+.status { display: flex; align-items: center; gap: 8px; padding: 10px 28px; border-top: 1px solid var(--linha); font-size: 13px; color: var(--cinza); }
+.status i { width: 8px; height: 8px; border-radius: 50%; background: #28A65A; }
+.legenda { position: relative; margin: 14px 0 0; font-size: 13px; color: rgba(255,255,255,.85); text-align: center; }
+
+/* Seções */
+section.bloco { padding: 88px 0 0; }
+h2 { margin: 0 0 8px; font: 800 clamp(28px, 3.4vw, 40px)/1.05 var(--titulo); letter-spacing: -.03em; }
+.sub { margin: 0 0 36px; color: var(--cinza); font-size: 18px; max-width: 52ch; }
+
+.passos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; counter-reset: p; }
 .passos li {
-  counter-increment: passo;
-  display: grid;
-  grid-template-columns: 44px 1fr;
-  gap: 4px 12px;
-  padding: 14px 0;
-  border-top: 2px solid var(--tinta);
+  counter-increment: p;
+  background: var(--branco);
+  border: 1px solid var(--linha);
+  border-radius: 22px;
+  padding: 26px 26px 28px;
 }
 .passos li::before {
-  content: counter(passo);
-  color: var(--laranja);
-  font: 600 28px/1 var(--mono);
-  grid-row: span 2;
+  content: counter(p);
+  display: grid; place-items: center;
+  width: 40px; height: 40px; margin-bottom: 18px;
+  border-radius: 12px;
+  background: var(--degrade);
+  color: var(--branco);
+  font: 800 20px/1 var(--titulo);
 }
-.passos b { font-size: 18px; }
-.passos span { font-size: 16px; }
+.passos h3 { margin: 0 0 6px; font: 700 20px/1.2 var(--titulo); letter-spacing: -.01em; }
+.passos p { margin: 0; color: var(--cinza); font-size: 16px; }
+.passos .mini { display: inline-block; margin-top: 12px; padding: 6px 10px; border-radius: 8px; background: var(--nevoa); font: 700 15px var(--visor); color: var(--laranja); }
 
-.ajuda { margin-top: 8px; border-top: 2px solid var(--tinta); }
-details { border-bottom: 2px solid var(--tinta); }
-summary { cursor: pointer; padding: 12px 0; font-weight: 700; }
-details ol, details p { margin: 0 0 14px; font-size: 16px; }
+.controle { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; border-top: 1px solid var(--linha); padding-top: 32px; }
+.controle h3 { margin: 0 0 6px; font: 700 19px/1.25 var(--titulo); }
+.controle p { margin: 0; color: var(--cinza); font-size: 16px; }
+
+.duvidas { max-width: 760px; }
+details { border-bottom: 1px solid var(--linha); }
+details:first-of-type { border-top: 1px solid var(--linha); }
+summary { cursor: pointer; padding: 18px 0; font: 600 18px/1.3 var(--texto); list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font: 500 24px/1 var(--titulo); color: var(--laranja); transition: transform .2s ease; }
+details[open] summary::after { transform: rotate(45deg); }
+details ol, details p { margin: 0 0 18px; color: #3A3B3F; font-size: 16px; }
 details ol { padding-left: 22px; }
 details li { margin-bottom: 4px; }
 
-/* A janela do ArcusDesk como o cliente vai ver. */
-.janela {
-  position: sticky;
-  top: 64px;
-  background: var(--papel);
-  border-radius: 10px;
-  border: 1px solid var(--traco);
-  box-shadow: 0 24px 48px rgba(38, 32, 25, .14);
-  overflow: hidden;
-}
-.barra {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 14px;
-  background: var(--grafite);
-  color: var(--papel);
-  font-size: 14px;
-  font-weight: 600;
-}
-.barra img { width: 20px; height: 20px; }
-.corpo { padding: 28px 28px 24px; }
-.rotulo { margin: 0; color: var(--papel-sombra); font-size: 14px; }
-.id {
-  color: var(--laranja);
-  margin: 2px 0 18px;
-  font: 600 34px/1.2 var(--mono);
-  letter-spacing: .02em;
-}
-.senha { margin: 2px 0 0; font: 600 22px/1.2 var(--mono); }
-.dica {
-  margin: 22px 0 0;
-  padding-top: 16px;
-  border-top: 1px dashed var(--traco);
-  font-size: 15px;
-}
-.status {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 28px;
-  background: #F4F1EA;
-  font-size: 13px;
-  color: var(--grafite);
-}
-.status i { width: 8px; height: 8px; border-radius: 50%; background: #2E9E5B; }
-.legenda { margin: 14px 4px 0; font-size: 14px; }
+footer { margin-top: 96px; padding: 28px 0 40px; border-top: 1px solid var(--linha); font-size: 14px; color: var(--cinza); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; }
+footer a { color: var(--cinza); }
+footer a:hover { color: var(--grafite); }
 
-footer { grid-column: 1 / -1; font-size: 14px; color: var(--grafite); }
-footer a { color: inherit; }
-
-@media (max-width: 1040px) {
-  h1 { font-size: min(14.6vw, 96px); }
-  .pagina { grid-template-columns: minmax(0, 1fr); gap: 40px; padding: 40px 16px 48px; }
-  .janela { position: static; }
-  .botao { font-size: 19px; padding: 18px 20px; }
-  .id { font-size: 28px; }
+@media (max-width: 900px) {
+  .painel { grid-template-columns: minmax(0, 1fr); padding: 40px 24px 44px; border-radius: 30px; gap: 40px; }
+  .janela { transform: none; animation: none; }
+  .passos, .controle { grid-template-columns: minmax(0, 1fr); }
+  .controle { gap: 22px; }
+  section.bloco { padding-top: 64px; }
 }
-@media (prefers-reduced-motion: reduce) { .botao { transition: none; } }
+@media (max-width: 480px) {
+  .miolo { padding: 0 14px; }
+  .botao { width: 100%; justify-content: center; font-size: 18px; padding: 18px 16px; gap: 10px; }
+  .topo img { height: 36px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .janela { animation: none; }
+  .botao, summary::after { transition: none; }
+}
 </style>
 </head>
 <body>
-<main class="pagina">
-  <section>
-    <img class="marca" src="logo.png" alt="Arcus Tecnologia">
-    <h1>Arcus<span>Desk</span></h1>
-    <p class="lead">O acesso remoto do suporte Arcus. O técnico só entra no seu computador com a sua permissão.</p>
+<div class="miolo">
+  <header class="topo">
+    <img src="logo.png?v=__REV__" alt="Arcus Tecnologia">
+    <a class="codigo" href="https://github.com/arcussistemas/arcusdesk">Código aberto</a>
+  </header>
 
-    <a class="botao" id="principal" href="download/ArcusDesk.exe">Baixar para Windows <small>__TAM_WIN__</small></a>
-    <p class="detalhe" id="detalhe">Versão __VERSAO__, Windows 10 ou mais novo. Não precisa instalar.</p>
-    <!--MAC-->
-    <p class="outro" id="outro">Usa Mac? Baixe para <a href="download/ArcusDesk-Mac-Apple.dmg">chip Apple</a> (__TAM_MAC_ARM__) ou <a href="download/ArcusDesk-Mac-Intel.dmg">Intel</a> (__TAM_MAC_INTEL__).</p>
-    <!--/MAC-->
+  <main>
+    <div class="painel">
+      <div>
+        <div class="selo"><img src="icone.png?v=__REV__" alt=""><span>ArcusDesk</span></div>
+        <h1>O suporte da Arcus no seu computador, com a sua permissão.</h1>
+        <p class="lead">Baixe, abra e passe o número que aparecer para o técnico. Você acompanha tudo e encerra quando quiser.</p>
 
-    <ol class="passos">
-      <li><b>Baixe e abra o ArcusDesk</b><span>Abra o arquivo baixado. No Windows ele roda direto, sem instalação.<!--MAC--> No Mac, arraste o ArcusDesk para Aplicativos e abra.<!--/MAC--></span></li>
-      <li><b>Passe o ID e a senha ao técnico</b><span>Eles aparecem na janela do ArcusDesk, como no exemplo ao lado.</span></li>
-      <li><b>Pronto, o técnico conecta</b><span>Você vê tudo o que ele faz e pode encerrar a qualquer momento.</span></li>
-    </ol>
+        <a class="botao" id="principal" href="download/ArcusDesk.exe">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+          <span>Baixar para Windows</span><small>__TAM_WIN__</small>
+        </a>
+        <p class="detalhe" id="detalhe">Versão __VERSAO__ · Windows 10 ou mais novo · não precisa instalar</p>
+        <!--MAC-->
+        <p class="outro" id="outro">Usa Mac? Baixe para <a href="download/ArcusDesk-Mac-Apple.dmg">chip Apple</a> (__TAM_MAC_ARM__) ou <a href="download/ArcusDesk-Mac-Intel.dmg">Intel</a> (__TAM_MAC_INTEL__).</p>
+        <!--/MAC-->
+      </div>
 
-    <div class="ajuda">
+      <div aria-label="Exemplo da janela do ArcusDesk">
+        <div class="janela">
+          <div class="barra"><i></i><i></i><i></i><span>ArcusDesk</span></div>
+          <div class="tela">
+            <p class="rotulo">Seu ID</p>
+            <p class="id">123 456 789</p>
+            <p class="rotulo">Senha</p>
+            <p class="senha">k7m2qx</p>
+            <p class="dica">Leia o <b>ID</b> e a <b>senha</b> para o técnico da Arcus.</p>
+          </div>
+          <div class="status"><i></i>Pronto</div>
+        </div>
+        <p class="legenda">Exemplo. No seu computador, o ID e a senha são outros.</p>
+      </div>
+    </div>
+
+    <section class="bloco" aria-labelledby="t-passos">
+      <h2 id="t-passos">Com o técnico no telefone</h2>
+      <p class="sub">Leva menos de um minuto.</p>
+      <ol class="passos">
+        <li>
+          <h3>Baixe e abra</h3>
+          <p>No Windows, abra o arquivo baixado: ele roda direto.<!--MAC--> No Mac, arraste o ArcusDesk para Aplicativos e abra.<!--/MAC--></p>
+        </li>
+        <li>
+          <h3>Leia o ID e a senha</h3>
+          <p>Eles aparecem na janela do ArcusDesk. O técnico digita do lado dele.</p>
+          <span class="mini">123 456 789</span>
+        </li>
+        <li>
+          <h3>Acompanhe na tela</h3>
+          <p>Você vê tudo o que o técnico faz. Para encerrar, é só fechar a conexão.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="bloco" aria-labelledby="t-controle">
+      <h2 id="t-controle">Você no controle</h2>
+      <p class="sub">O ArcusDesk só conecta quando você passa a senha.</p>
+      <div class="controle">
+        <div>
+          <h3>Senha nova a cada vez</h3>
+          <p>Ninguém entra sem o ID e a senha da sua tela, e a senha muda sempre que o programa abre.</p>
+        </div>
+        <div>
+          <h3>Tudo à vista</h3>
+          <p>A tela mostra quando há alguém conectado, e você pode encerrar a qualquer momento.</p>
+        </div>
+        <div>
+          <h3>Conexão protegida</h3>
+          <p>A conexão é criptografada e passa só pelo servidor da Arcus Tecnologia.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="bloco duvidas" aria-labelledby="t-duvidas">
+      <h2 id="t-duvidas">Dúvidas</h2>
+      <p class="sub">O que costuma aparecer na primeira vez.</p>
       <details>
         <summary>Apareceu "O Windows protegeu o computador"</summary>
         <ol>
@@ -184,11 +269,11 @@ footer a { color: inherit; }
       </details>
       <!--MAC-->
       <details>
-        <summary>No Mac: o técnico não vê a tela ou não consegue mexer</summary>
+        <summary>No Mac, o técnico não vê a tela ou não consegue mexer</summary>
         <ol>
-          <li>Abra <b>Ajustes do Sistema</b>, <b>Privacidade e Segurança</b>.</li>
+          <li>Abra <b>Ajustes do Sistema</b> e depois <b>Privacidade e Segurança</b>.</li>
           <li>Em <b>Gravação de Tela</b>, ligue o <b>ArcusDesk</b>.</li>
-          <li>Em <b>Acessibilidade</b>, ligue o <b>ArcusDesk</b> para o técnico poder usar o mouse e o teclado.</li>
+          <li>Em <b>Acessibilidade</b>, ligue o <b>ArcusDesk</b>.</li>
           <li>Feche e abra o ArcusDesk de novo.</li>
         </ol>
       </details>
@@ -199,41 +284,25 @@ footer a { color: inherit; }
       <!--/MAC-->
       <details>
         <summary>Deixar instalado para o suporte acessar sempre</summary>
-        <p>Se o suporte acessa este computador com frequência, combine com o técnico. Na janela do ArcusDesk, clique em <b>Instalar</b>. Ele passa a abrir junto com o computador.</p>
+        <p>Se o suporte acessa este computador com frequência, combine com o técnico e clique em <b>Instalar</b> na janela do ArcusDesk. Ele passa a abrir junto com o computador, sem precisar de alguém do lado.</p>
       </details>
-      <details>
-        <summary>É seguro?</summary>
-        <p>A conexão é criptografada e passa só pelo servidor da Arcus. Ninguém entra sem o ID e a senha que aparecem na sua tela, e a senha muda a cada vez que você abre o programa. O ArcusDesk é baseado no RustDesk, de código aberto.</p>
-      </details>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <aside aria-label="Exemplo da janela do ArcusDesk">
-    <div class="janela">
-      <div class="barra"><img src="icone.png" alt="">ArcusDesk</div>
-      <div class="corpo">
-        <p class="rotulo">Seu ID</p>
-        <p class="id">123 456 789</p>
-        <p class="rotulo">Senha</p>
-        <p class="senha">k7m2qx</p>
-        <p class="dica">Informe o <b>ID</b> e a <b>senha</b> ao técnico da Arcus.</p>
-      </div>
-      <div class="status"><i></i>Pronto</div>
-    </div>
-    <p class="legenda">Exemplo. No seu computador o ID e a senha são outros.</p>
-  </aside>
-
-  <footer>Arcus Tecnologia · <a href="https://github.com/arcussistemas/arcusdesk">Código aberto (AGPL-3.0)</a> · <a href="https://github.com/arcussistemas/arcusdesk/blob/arcusdesk/CODE_SIGNING_POLICY.md">Code signing policy</a><br>Free code signing provided by <a href="https://about.signpath.io">SignPath.io</a>, certificate by <a href="https://signpath.org">SignPath Foundation</a></footer>
-</main>
+  <footer>
+    <span>ArcusDesk · Arcus Tecnologia</span>
+    <span><a href="https://github.com/arcussistemas/arcusdesk">Código aberto (AGPL-3.0)</a> · <a href="https://github.com/arcussistemas/arcusdesk/blob/arcusdesk/CODE_SIGNING_POLICY.md">Code signing policy</a> · Free code signing provided by <a href="https://about.signpath.io">SignPath.io</a>, certificate by <a href="https://signpath.org">SignPath Foundation</a></span>
+  </footer>
+</div>
 <!--MAC-->
 <script>
 /* No Mac, o botão principal passa a ser o do Mac (chip Apple; a versão Intel fica no link). */
 if (/Macintosh|Mac OS X/.test(navigator.userAgent) && !/iPhone|iPad/.test(navigator.userAgent)) {
   const b = document.getElementById('principal');
   b.href = 'download/ArcusDesk-Mac-Apple.dmg';
-  b.firstChild.textContent = 'Baixar para Mac ';
+  b.querySelector('span').textContent = 'Baixar para Mac';
   b.querySelector('small').textContent = '__TAM_MAC_ARM__';
-  document.getElementById('detalhe').textContent = 'Versão __VERSAO__, Mac com chip Apple (M1 ou mais novo), macOS 12.3 ou mais novo.';
+  document.getElementById('detalhe').textContent = 'Versão __VERSAO__ · Mac com chip Apple · macOS 12.3 ou mais novo';
   document.getElementById('outro').innerHTML = 'Mac com Intel? <a href="download/ArcusDesk-Mac-Intel.dmg">Baixe a versão Intel</a> (__TAM_MAC_INTEL__). Usa Windows? <a href="download/ArcusDesk.exe">Baixe para Windows</a>.';
 }
 </script>
