@@ -8,11 +8,12 @@ source "$(dirname "$0")/config.env"
 
 troca() { # arquivo, padrão perl, substituição
   local arq="$1" de="$2" para="$3"
-  if ! DE="$de" perl -0777 -ne '$f=1 if /$ENV{DE}/; END{exit($f?0:1)}' "$arq"; then
+  # No runner Windows o checkout vem com CRLF: \n no padrão aceita \r\n também (feito no perl).
+  if ! DE="$de" perl -0777 -ne 'BEGIN{($d=$ENV{DE})=~s/\\n/\\r?\\n/g} $f=1 if /$d/; END{exit($f?0:1)}' "$arq"; then
     echo "ERRO: padrão não encontrado em $arq: $de" >&2
     exit 1
   fi
-  DE="$de" PARA="$para" perl -0777 -pi -e 's/$ENV{DE}/$ENV{PARA}/g' "$arq"
+  DE="$de" PARA="$para" perl -0777 -pi -e 'BEGIN{($d=$ENV{DE})=~s/\\n/\\r?\\n/g} s/$d/$ENV{PARA}/g' "$arq"
   echo "ok  $arq"
 }
 
@@ -25,6 +26,9 @@ troca "$CFG" 'APP_NAME: RwLock<String> = RwLock::new\("RustDesk"' \
   "APP_NAME: RwLock<String> = RwLock::new(\"$ARCUSDESK_NOME\""
 troca "$CFG" 'ORG: RwLock<String> = RwLock::new\("com.carriez"' \
   "ORG: RwLock<String> = RwLock::new(\"$ARCUSDESK_ORG\""
+# Visualização padrão "Escala adaptativa" também no Windows/Mac (no RustDesk só o celular vem assim).
+troca "$CFG" 'keys::OPTION_VIEW_STYLE => self\.get_string\(key, "original", vec!\["adaptive"\]\),' \
+  'keys::OPTION_VIEW_STYLE => self.get_string(key, "adaptive", vec!["original"]),'
 
 troca flutter/windows/runner/main.cpp 'std::wstring app_name = L"RustDesk";' \
   "std::wstring app_name = L\"$ARCUSDESK_NOME\";"
