@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Publica a página e os instaladores do ArcusDesk em https://desk.arcus.com.br
+# Publica a página e os instaladores do ArcusDesk em https://arcusdesk.com.br
 # Uso: bash arcusdesk/publicar_site.sh 1.5.3
 # Pega do release arcusdesk-<versão> no GitHub:
 #   arcusdesk-<versão>-x86_64.exe    -> download/ArcusDesk.exe
@@ -56,4 +56,4 @@ ssh "$HOST" "set -e; B=/root/backup_arcusdesk_site_\$(date +%Y%m%d_%H%M); mkdir 
 scp -q "$TMP/index.html" "$TMP/logo.png" "$TMP/icone.png" "$TMP/favicon.png" "$HOST:$DESTINO/"
 (cd "$TMP/download" && scp -q $ARQUIVOS SHA256SUMS "$HOST:$DESTINO/download/")
 ssh "$HOST" "chmod 644 $DESTINO/*.* $DESTINO/download/*; rm -rf $DESTINO/previa $DESTINO/logo.svg; cd $DESTINO/download && sha256sum -c SHA256SUMS"
-echo "Publicado: https://desk.arcus.com.br"
+echo "Publicado: https://arcusdesk.com.br"

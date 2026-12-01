@@ -12,6 +12,12 @@ por exigência da licença AGPL.
 - `.github/workflows/arcusdesk-windows.yml`: build do Windows x64. Para rodar, vá em Actions,
   "ArcusDesk Windows" e clique em "Run workflow". O `.exe` sai no release `arcusdesk-<versão>`.
 
+## Página de download
+
+https://arcusdesk.com.br (Cloudflare com proxy, nginx + Let's Encrypt na 178.128.72.32, pasta /var/www/arcusdesk).
+Publicar uma versão: `bash arcusdesk/publicar_site.sh <versão>`. `www.arcusdesk.com.br` e `desk.arcus.com.br`
+redirecionam para lá.
+
 ## Servidor
 
 RustDesk Server OSS (hbbs e hbbr) em desk.arcus.com.br (178.128.72.32, registro A no Cloudflare SEM proxy), como serviços systemd
