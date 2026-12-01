@@ -72,6 +72,14 @@ troca flutter/lib/desktop/pages/desktop_home_page.dart 'Color\.fromARGB\(255, 22
   'Color.fromARGB(255, 241, 97, 58),'
 troca flutter/lib/desktop/pages/desktop_home_page.dart 'Color\.fromARGB\(255, 244, 114, 124\),' \
   'Color.fromARGB(255, 214, 78, 40),'
+# O card de instalação ganha um X: fechou, some até abrir o programa de novo.
+troca flutter/lib/desktop/pages/desktop_home_page.dart '      if \(!bind\.mainIsInstalled\(\)\) \{\n        return buildInstallCard\(' \
+  '      if (!bind.mainIsInstalled()) {
+        if (isCardClosed) return const SizedBox();
+        return buildInstallCard('
+troca flutter/lib/desktop/pages/desktop_home_page.dart '          bind\.mainGotoInstall\(\);\n        \}\);' \
+  '          bind.mainGotoInstall();
+        }, closeButton: true);'
 troca src/lang/pt_BR.rs '\("install_tip", "[^"]*"\)' \
   '("install_tip", "Pode usar sem instalar. Se o suporte precisar acessar este computador sempre, ou mexer em telas de administrador do Windows, clique em Instalar.")'
 troca src/lang/pt_PT.rs '\("install_tip", "[^"]*"\)' \
