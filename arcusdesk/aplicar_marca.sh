@@ -60,4 +60,23 @@ troca flutter/macos/Runner.xcodeproj/xcshareddata/xcschemes/Runner.xcscheme 'Bui
   "BuildableName = \"$ARCUSDESK_NOME.app\""
 troca build.py 'Release/RustDesk\.app/Contents/MacOS/' "Release/$ARCUSDESK_NOME.app/Contents/MacOS/"
 
+# O servidor vem embutido (não na opção custom-rendezvous-server), então o RustDesk acha que
+# está no servidor público: mostra "configure seu próprio servidor" e esconde qualidade/FPS.
+troca src/common.rs 'pub fn using_public_server\(\) -> bool \{\n    crate::get_custom_rendezvous_server\(get_option\("custom-rendezvous-server"\)\)\.is_empty\(\)\n\}' \
+  'pub fn using_public_server() -> bool {
+    false
+}'
+
+# Card de instalação (modo portátil): cores Arcus e texto sem cara de erro.
+troca flutter/lib/desktop/pages/desktop_home_page.dart 'Color\.fromARGB\(255, 226, 66, 188\),' \
+  'Color.fromARGB(255, 241, 97, 58),'
+troca flutter/lib/desktop/pages/desktop_home_page.dart 'Color\.fromARGB\(255, 244, 114, 124\),' \
+  'Color.fromARGB(255, 214, 78, 40),'
+troca src/lang/pt_BR.rs '\("install_tip", "[^"]*"\)' \
+  '("install_tip", "Pode usar sem instalar. Se o suporte precisar acessar este computador sempre, ou mexer em telas de administrador do Windows, clique em Instalar.")'
+troca src/lang/pt_PT.rs '\("install_tip", "[^"]*"\)' \
+  '("install_tip", "Pode usar sem instalar. Se o suporte precisar de aceder a este computador sempre, ou a ecrãs de administrador do Windows, clique em Instalar.")'
+troca src/lang/en.rs '\("install_tip", "[^"]*"\)' \
+  '("install_tip", "You can use it without installing. If support needs to reach this computer at any time, or to handle Windows administrator prompts, click Install.")'
+
 echo "Marca $ARCUSDESK_NOME aplicada (servidor $ARCUSDESK_SERVIDOR)."
