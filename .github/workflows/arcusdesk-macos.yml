@@ -1,6 +1,8 @@
 # Build do cliente ArcusDesk para macOS (Intel e Apple Silicon), RustDesk 1.5.3 com a marca Arcus.
 # Rodar em Actions > "ArcusDesk macOS" > Run workflow. Os .dmg saem no release arcusdesk-1.5.3.
-# Sem certificado Apple: o app vai com assinatura ad-hoc e sem notarização.
+# Com os segredos MACOS_P12_* o app é assinado como "Developer ID Application: Arcus Tecnologia LTDA";
+# com MACOS_NOTARY_KEY_P8 (+ variáveis MACOS_NOTARY_KEY_ID e MACOS_NOTARY_ISSUER_ID) ele também é
+# notarizado pela Apple. Sem os segredos, cai na assinatura ad-hoc.
 # Derivado de flutter-build.yml; a marca vem de arcusdesk/aplicar_marca.sh.
 name: ArcusDesk macOS
 
@@ -11,6 +13,8 @@ permissions:
   contents: write
 
 env:
+  DEVID_ATIVO: ${{ secrets.MACOS_P12_BASE64 != '' }}
+  NOTARIZAR: ${{ secrets.MACOS_NOTARY_KEY_P8 != '' }}
   SCITER_RUST_VERSION: "1.75" # https://github.com/rustdesk/rustdesk/discussions/7503, also 1.78 has ABI change which causes our sciter version not working, https://blog.rust-lang.org/2024/03/30/i128-layout-update.html
   RUST_VERSION: "1.75" # sciter failed on m1 with 1.78 because of https://blog.rust-lang.org/2024/03/30/i128-layout-update.html
   MAC_RUST_VERSION: "1.81" # 1.81 is requred for macos, because of https://github.com/yury/cidre requires 1.81
@@ -80,6 +84,14 @@ jobs:
       - name: Aplicar marca ArcusDesk
         shell: bash
         run: bash arcusdesk/aplicar_marca.sh
+
+      - name: Importar certificado Developer ID
+        if: env.DEVID_ATIVO == 'true'
+        uses: apple-actions/import-codesign-certs@253ddeeac23f2bdad1646faac5c8c2832e800071 # v1
+        with:
+          p12-file-base64: ${{ secrets.MACOS_P12_BASE64 }}
+          p12-password: ${{ secrets.MACOS_P12_PASSWORD }}
+          keychain: arcusdesk
       - name: Install build runtime
         run: |
           brew install llvm create-dmg
@@ -201,17 +213,45 @@ jobs:
           fi
           ./build.py --flutter --hwcodec --unix-file-copy-paste ${{ matrix.job.extra-build-args }}
 
-      - name: Assinar (ad-hoc) e criar dmg
+      - name: Assinar, criar dmg e notarizar
+        env:
+          P12_SENHA: ${{ secrets.MACOS_P12_PASSWORD }}
+          IDENTIDADE: ${{ secrets.MACOS_CODESIGN_IDENTITY }}
+          NOTARY_P8_B64: ${{ secrets.MACOS_NOTARY_KEY_P8 }}
+          NOTARY_KEY_ID: ${{ vars.MACOS_NOTARY_KEY_ID }}
+          NOTARY_ISSUER: ${{ vars.MACOS_NOTARY_ISSUER_ID }}
         run: |
+          set -euo pipefail
           APP=./flutter/build/macos/Build/Products/Release/ArcusDesk.app
+          DMG=arcusdesk-${{ env.VERSION }}-${{ matrix.job.arch }}.dmg
           test -d "$APP"
-          # o build.py copia o binário service para dentro do app depois do Xcode; reassina o pacote todo
-          codesign --force --deep --sign - "$APP"
-          codesign --verify --deep --strict --verbose=2 "$APP"
+          if [ "$DEVID_ATIVO" = "true" ]; then
+            security default-keychain -s arcusdesk.keychain
+            security unlock-keychain -p "$P12_SENHA" arcusdesk.keychain
+            ID="$IDENTIDADE"
+          else
+            ID="-"
+          fi
+          # o build.py copia o binário service para dentro do app depois do Xcode; o script assina tudo de dentro para fora
+          bash ./.github/scripts/sign-macos-app.sh "$APP" "$ID" ./flutter/macos/Runner/Release.entitlements
           CREATE_DMG="$(command -v create-dmg)"
           CREATE_DMG="$(readlink -f "$CREATE_DMG")"
           sed -i -e 's/MAXIMUM_UNMOUNTING_ATTEMPTS=3/MAXIMUM_UNMOUNTING_ATTEMPTS=7/' "$CREATE_DMG"
-          create-dmg --volname "ArcusDesk" --icon "ArcusDesk.app" 200 190 --hide-extension "ArcusDesk.app" --window-size 800 400 --app-drop-link 600 185 arcusdesk-${{ env.VERSION }}-${{ matrix.job.arch }}.dmg "$APP"
+          create-dmg --volname "ArcusDesk" --icon "ArcusDesk.app" 200 190 --hide-extension "ArcusDesk.app" --window-size 800 400 --app-drop-link 600 185 "$DMG" "$APP"
+          if [ "$DEVID_ATIVO" = "true" ]; then
+            codesign --force --timestamp --sign "$ID" "$DMG"
+          fi
+          if [ "$DEVID_ATIVO" = "true" ] && [ "$NOTARIZAR" = "true" ]; then
+            KEY="$RUNNER_TEMP/AuthKey.p8"
+            printf '%s' "$NOTARY_P8_B64" | base64 --decode > "$KEY"
+            xcrun notarytool submit "$DMG" --key "$KEY" --key-id "$NOTARY_KEY_ID" --issuer "$NOTARY_ISSUER" --wait --timeout 45m | tee notary.log
+            rm -f "$KEY"
+            grep -q "status: Accepted" notary.log || { echo "::error::A Apple não aprovou a notarização"; exit 1; }
+            xcrun stapler staple "$DMG"
+            xcrun stapler validate "$DMG"
+            spctl --assess --type open --context context:primary-signature -v "$DMG"
+          fi
+
       - name: Publish DMG package
         if: env.UPLOAD_ARTIFACT == 'true'
         uses: softprops/action-gh-release@de2c0eb89ae2a093876385947365aca7b0e5f844 # v1
