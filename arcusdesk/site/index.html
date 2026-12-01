@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ArcusDesk | Acesso remoto do suporte Arcus</title>
+<meta name="description" content="Baixe o ArcusDesk para o suporte da Arcus Sistemas acessar o seu computador com a sua permissão.">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --laranja: #F1613A;
+  --tinta: #262019;
+  --grafite: #4A4B4F;
+  --papel: #FFFEFB;
+  --papel-sombra: #8A7F6E;
+  --traco: #D9D3C7;
+  --sans: 'Archivo', system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html, body { background: var(--laranja); }
+body { margin: 0; color: var(--tinta); font: 400 17px/1.5 var(--sans); }
+.pagina {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 64px 32px 72px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 420px;
+  gap: 72px;
+  align-items: start;
+}
+.marca { display: block; width: 150px; margin-bottom: 36px; }
+h1 {
+  margin: 0 0 18px;
+  font-size: clamp(48px, 7.4vw, 96px);
+  line-height: .9;
+  font-weight: 900;
+  font-stretch: 125%;
+  letter-spacing: -.035em;
+}
+.lead { margin: 0 0 36px; font-size: 20px; max-width: 30ch; }
+.botao {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 26px;
+  background: var(--tinta);
+  color: var(--papel);
+  border-radius: 6px;
+  font-size: 22px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform .12s ease;
+}
+.botao:hover { transform: translateY(-2px); }
+.botao:active { transform: translateY(1px); }
+.botao small { font: 400 14px var(--mono); white-space: nowrap; }
+.detalhe { margin: 12px 0 0; font-size: 15px; }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; }
+.botao:focus-visible { outline-color: var(--papel); }
+
+.passos { list-style: none; margin: 40px 0 0; padding: 0; counter-reset: passo; }
+.passos li {
+  counter-increment: passo;
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 4px 12px;
+  padding: 14px 0;
+  border-top: 2px solid var(--tinta);
+}
+.passos li::before {
+  content: counter(passo);
+  font: 600 28px/1 var(--mono);
+  grid-row: span 2;
+}
+.passos b { font-size: 18px; }
+.passos span { font-size: 16px; }
+
+.ajuda { margin-top: 8px; border-top: 2px solid var(--tinta); }
+details { border-bottom: 2px solid var(--tinta); }
+summary { cursor: pointer; padding: 12px 0; font-weight: 700; }
+details ol, details p { margin: 0 0 14px; font-size: 16px; }
+details ol { padding-left: 22px; }
+details li { margin-bottom: 4px; }
+
+/* A janela do ArcusDesk como o cliente vai ver. */
+.janela {
+  position: sticky;
+  top: 64px;
+  background: var(--papel);
+  border-radius: 10px;
+  box-shadow: 0 2px 0 var(--tinta), 0 24px 48px rgba(38, 32, 25, .25);
+  overflow: hidden;
+}
+.barra {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--grafite);
+  color: var(--papel);
+  font-size: 14px;
+  font-weight: 600;
+}
+.barra img { width: 20px; height: 20px; }
+.corpo { padding: 28px 28px 24px; }
+.rotulo { margin: 0; color: var(--papel-sombra); font-size: 14px; }
+.id {
+  margin: 2px 0 18px;
+  font: 600 34px/1.2 var(--mono);
+  letter-spacing: .02em;
+}
+.senha { margin: 2px 0 0; font: 600 22px/1.2 var(--mono); }
+.dica {
+  margin: 22px 0 0;
+  padding-top: 16px;
+  border-top: 1px dashed var(--traco);
+  font-size: 15px;
+}
+.status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 28px;
+  background: #F4F1EA;
+  font-size: 13px;
+  color: var(--grafite);
+}
+.status i { width: 8px; height: 8px; border-radius: 50%; background: #2E9E5B; }
+.legenda { margin: 14px 4px 0; font-size: 14px; }
+
+footer { grid-column: 1 / -1; font-size: 14px; }
+
+@media (max-width: 1040px) {
+  h1 { font-size: min(14.6vw, 96px); }
+  .pagina { grid-template-columns: minmax(0, 1fr); gap: 40px; padding: 40px 16px 48px; }
+  .janela { position: static; }
+  .botao { font-size: 19px; padding: 18px 20px; }
+  .id { font-size: 28px; }
+}
+@media (prefers-reduced-motion: reduce) { .botao { transition: none; } }
+</style>
+</head>
+<body>
+<main class="pagina">
+  <section>
+    <img class="marca" src="logo.svg" alt="Arcus Sistemas">
+    <h1>ArcusDesk</h1>
+    <p class="lead">O acesso remoto do suporte Arcus. O técnico só entra no seu computador com a sua permissão.</p>
+
+    <a class="botao" href="download/ArcusDesk.exe">Baixar para Windows <small>__TAMANHO__</small></a>
+    <p class="detalhe">Versão __VERSAO__, Windows 10 ou mais novo. Não precisa instalar.</p>
+
+    <ol class="passos">
+      <li><b>Baixe e abra o ArcusDesk</b><span>Abra o arquivo que você baixou. Ele roda direto, sem instalação.</span></li>
+      <li><b>Passe o ID e a senha ao técnico</b><span>Eles aparecem na janela do ArcusDesk, como no exemplo ao lado.</span></li>
+      <li><b>Pronto, o técnico conecta</b><span>Você vê tudo o que ele faz e pode encerrar a qualquer momento.</span></li>
+    </ol>
+
+    <div class="ajuda">
+      <details>
+        <summary>Apareceu "O Windows protegeu o computador"</summary>
+        <ol>
+          <li>Clique em <b>Mais informações</b>.</li>
+          <li>Clique em <b>Executar assim mesmo</b>.</li>
+        </ol>
+        <p>O aviso aparece porque o programa é novo. O ArcusDesk é da Arcus Sistemas e só conecta no servidor da Arcus.</p>
+      </details>
+      <details>
+        <summary>Deixar instalado para o suporte acessar sempre</summary>
+        <p>Se o suporte acessa este computador com frequência, combine com o técnico. Na janela do ArcusDesk, clique em <b>Instalar</b>. Ele passa a abrir junto com o Windows.</p>
+      </details>
+      <details>
+        <summary>É seguro?</summary>
+        <p>A conexão é criptografada e passa só pelo servidor da Arcus. Ninguém entra sem o ID e a senha que aparecem na sua tela, e a senha muda a cada vez que você abre o programa. O ArcusDesk é baseado no RustDesk, de código aberto.</p>
+      </details>
+    </div>
+  </section>
+
+  <aside aria-label="Exemplo da janela do ArcusDesk">
+    <div class="janela">
+      <div class="barra"><img src="icone.png" alt="">ArcusDesk</div>
+      <div class="corpo">
+        <p class="rotulo">Seu ID</p>
+        <p class="id">123 456 789</p>
+        <p class="rotulo">Senha</p>
+        <p class="senha">k7m2qx</p>
+        <p class="dica">Informe o <b>ID</b> e a <b>senha</b> ao técnico da Arcus.</p>
+      </div>
+      <div class="status"><i></i>Pronto</div>
+    </div>
+    <p class="legenda">Exemplo. No seu computador o ID e a senha são outros.</p>
+  </aside>
+
+  <footer>Arcus Sistemas</footer>
+</main>
+</body>
+</html>
