@@ -14,7 +14,7 @@ por exigência da licença AGPL.
 
 ## Servidor
 
-RustDesk Server OSS (hbbs e hbbr) em desk.arcusweb.com.br (178.128.72.32, registro A no Cloudflare SEM proxy), como serviços systemd
+RustDesk Server OSS (hbbs e hbbr) em desk.arcus.com.br (178.128.72.32, registro A no Cloudflare SEM proxy), como serviços systemd
 `arcusdesk-hbbs` e `arcusdesk-hbbr`. Portas TCP 21115 a 21119 e UDP 21116. Só aceita
 clientes com a chave deste build (opção `-k _`).
 
