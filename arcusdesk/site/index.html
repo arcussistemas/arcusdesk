@@ -62,6 +62,8 @@ h1 {
 .botao:active { transform: translateY(1px); }
 .botao small { font: 400 14px var(--mono); white-space: nowrap; }
 .detalhe { margin: 12px 0 0; font-size: 15px; }
+.outro { margin: 4px 0 0; font-size: 15px; color: var(--grafite); }
+.outro a { color: var(--tinta); font-weight: 700; }
 a:focus-visible, summary:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; }
 .botao:focus-visible { outline-color: var(--tinta); }
 .detalhe, .legenda { color: var(--grafite); }
@@ -157,11 +159,12 @@ footer { grid-column: 1 / -1; font-size: 14px; }
     <h1>Arcus<span>Desk</span></h1>
     <p class="lead">O acesso remoto do suporte Arcus. O técnico só entra no seu computador com a sua permissão.</p>
 
-    <a class="botao" href="download/ArcusDesk.exe">Baixar para Windows <small>__TAMANHO__</small></a>
-    <p class="detalhe">Versão __VERSAO__, Windows 10 ou mais novo. Não precisa instalar.</p>
+    <a class="botao" id="principal" href="download/ArcusDesk.exe">Baixar para Windows <small>__TAM_WIN__</small></a>
+    <p class="detalhe" id="detalhe">Versão __VERSAO__, Windows 10 ou mais novo. Não precisa instalar.</p>
+    <p class="outro" id="outro">Usa Mac? Baixe para <a href="download/ArcusDesk-Mac-Apple.dmg">chip Apple</a> (__TAM_MAC_ARM__) ou <a href="download/ArcusDesk-Mac-Intel.dmg">Intel</a> (__TAM_MAC_INTEL__).</p>
 
     <ol class="passos">
-      <li><b>Baixe e abra o ArcusDesk</b><span>Abra o arquivo que você baixou. Ele roda direto, sem instalação.</span></li>
+      <li><b>Baixe e abra o ArcusDesk</b><span>No Windows, abra o arquivo baixado: ele roda direto. No Mac, arraste o ArcusDesk para Aplicativos e abra.</span></li>
       <li><b>Passe o ID e a senha ao técnico</b><span>Eles aparecem na janela do ArcusDesk, como no exemplo ao lado.</span></li>
       <li><b>Pronto, o técnico conecta</b><span>Você vê tudo o que ele faz e pode encerrar a qualquer momento.</span></li>
     </ol>
@@ -176,8 +179,21 @@ footer { grid-column: 1 / -1; font-size: 14px; }
         <p>O aviso aparece porque o programa é novo. O ArcusDesk é da Arcus Sistemas e só conecta no servidor da Arcus.</p>
       </details>
       <details>
+        <summary>No Mac: o programa não abre ou o técnico não vê a tela</summary>
+        <ol>
+          <li>Se o Mac bloquear a abertura, vá em <b>Ajustes do Sistema</b>, <b>Privacidade e Segurança</b>, e clique em <b>Abrir Mesmo Assim</b>.</li>
+          <li>Na mesma tela, em <b>Gravação de Tela</b>, ligue o <b>ArcusDesk</b>.</li>
+          <li>Em <b>Acessibilidade</b>, ligue o <b>ArcusDesk</b> para o técnico poder usar o mouse e o teclado.</li>
+          <li>Feche e abra o ArcusDesk de novo.</li>
+        </ol>
+      </details>
+      <details>
+        <summary>Meu Mac é chip Apple ou Intel?</summary>
+        <p>Clique no menu <b>Apple</b> e em <b>Sobre Este Mac</b>. Se aparecer <b>Chip</b> (Apple M1, M2, M3...), baixe a versão chip Apple. Se aparecer <b>Processador</b> (Intel), baixe a versão Intel.</p>
+      </details>
+      <details>
         <summary>Deixar instalado para o suporte acessar sempre</summary>
-        <p>Se o suporte acessa este computador com frequência, combine com o técnico. Na janela do ArcusDesk, clique em <b>Instalar</b>. Ele passa a abrir junto com o Windows.</p>
+        <p>Se o suporte acessa este computador com frequência, combine com o técnico. Na janela do ArcusDesk, clique em <b>Instalar</b>. Ele passa a abrir junto com o computador.</p>
       </details>
       <details>
         <summary>É seguro?</summary>
@@ -203,5 +219,16 @@ footer { grid-column: 1 / -1; font-size: 14px; }
 
   <footer>Arcus Sistemas</footer>
 </main>
+<script>
+/* No Mac, o botão principal passa a ser o do Mac (chip Apple; a versão Intel fica no link). */
+if (/Macintosh|Mac OS X/.test(navigator.userAgent) && !/iPhone|iPad/.test(navigator.userAgent)) {
+  const b = document.getElementById('principal');
+  b.href = 'download/ArcusDesk-Mac-Apple.dmg';
+  b.firstChild.textContent = 'Baixar para Mac ';
+  b.querySelector('small').textContent = '__TAM_MAC_ARM__';
+  document.getElementById('detalhe').textContent = 'Versão __VERSAO__, Mac com chip Apple (M1 ou mais novo), macOS 12.3 ou mais novo.';
+  document.getElementById('outro').innerHTML = 'Mac com Intel? <a href="download/ArcusDesk-Mac-Intel.dmg">Baixe a versão Intel</a> (__TAM_MAC_INTEL__). Usa Windows? <a href="download/ArcusDesk.exe">Baixe para Windows</a>.';
+}
+</script>
 </body>
 </html>
