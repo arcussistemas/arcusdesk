@@ -92,6 +92,18 @@ troca src/common.rs 'pub fn using_public_server\(\) -> bool \{\n    crate::get_c
     false
 }'
 
+# Windows: o binário continua rustdesk.exe, mas a instalação procura <APP_NAME>.exe.
+# O RustDesk só renomeia na atualização (rename_exe_cmd); fazemos o mesmo na 1ª instalação.
+W=src/platform/windows.rs
+troca "$W" '\{copy_exe\}\nreg add \{subkey\} /f\n' '{copy_exe}
+{rename_exe}
+reg add {subkey} /f
+'
+troca "$W" '        copy_exe = copy_exe_cmd\(&src_exe, &exe, &path\)\?,\n        import_config = get_import_config\(&exe\),' \
+  '        copy_exe = copy_exe_cmd(&src_exe, &exe, &path)?,
+        rename_exe = rename_exe_cmd(&src_exe, &path)?,
+        import_config = get_import_config(&exe),'
+
 # Card de instalação (modo portátil): cores Arcus e texto sem cara de erro.
 troca flutter/lib/desktop/pages/desktop_home_page.dart 'Color\.fromARGB\(255, 226, 66, 188\),' \
   'Color.fromARGB(255, 241, 97, 58),'
