@@ -105,6 +105,18 @@ troca flutter/lib/desktop/pages/desktop_home_page.dart '      if \(!bind\.mainIs
 troca flutter/lib/desktop/pages/desktop_home_page.dart '          bind\.mainGotoInstall\(\);\n        \}\);' \
   '          bind.mainGotoInstall();
         }, closeButton: true);'
+# Mac: o card do serviço (inicia com o sistema) também é opcional; ganha um X e texto claro.
+troca flutter/lib/desktop/pages/desktop_home_page.dart '        return buildInstallCard\("", "install_daemon_tip", "Install", \(\) async \{\n          bind\.mainIsInstalledDaemon\(prompt: true\);\n        \}\);' \
+  '        if (isCardClosed) return const SizedBox();
+        return buildInstallCard("", "install_daemon_tip", "Install", () async {
+          bind.mainIsInstalledDaemon(prompt: true);
+        }, closeButton: true);'
+troca src/lang/pt_BR.rs '\("install_daemon_tip", "[^"]*"\)' \
+  '("install_daemon_tip", "Opcional: para o suporte acessar este Mac sempre, mesmo com o ArcusDesk fechado, clique em Instalar.")'
+troca src/lang/pt_PT.rs '\("install_daemon_tip", "[^"]*"\)' \
+  '("install_daemon_tip", "Opcional: para o suporte aceder a este Mac sempre, mesmo com o ArcusDesk fechado, clique em Instalar.")'
+troca src/lang/en.rs '\("install_daemon_tip", "[^"]*"\)' \
+  '("install_daemon_tip", "Optional: to let support reach this Mac at any time, even with ArcusDesk closed, click Install.")'
 troca src/lang/pt_BR.rs '\("install_tip", "[^"]*"\)' \
   '("install_tip", "Pode usar sem instalar. Se o suporte precisar acessar este computador sempre, ou mexer em telas de administrador do Windows, clique em Instalar.")'
 troca src/lang/pt_PT.rs '\("install_tip", "[^"]*"\)' \
