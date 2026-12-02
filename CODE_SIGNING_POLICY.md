@@ -1,6 +1,8 @@
 # Code signing policy
 
-Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org)
+Windows builds are currently unsigned; signing with a commercial code signing certificate in the name of
+Arcus Tecnologia LTDA is being set up. macOS builds are signed with the Developer ID of Arcus Tecnologia LTDA
+and notarized by Apple.
 
 ## Project
 
@@ -27,7 +29,7 @@ Download page: <https://arcusdesk.com.br>
 - Approvers: [repository owner](https://github.com/arcussistemas)
 
 Every signing request is approved manually by an approver. All team members use multi-factor
-authentication on GitHub and on SignPath.
+authentication on GitHub and on the signing service.
 
 ## Privacy policy
 
