@@ -243,20 +243,20 @@ jobs:
           name: arcusdesk-windows-${{ matrix.job.arch }}
           path: rustdesk
 
-      - name: Build self-extracted executable
-        shell: bash
-        if: env.UPLOAD_ARTIFACT == 'true'
+      - name: Montar instalador (Inno Setup)
+        # Substitui o .exe autoextraível do RustDesk (que extraía e rodava um .exe em AppData, padrão
+        # que o Defender trata como "dropper") por um instalador visível, sem precisar de administrador.
+        shell: pwsh
         run: |
-          sed -i '/dpiAware/d' res/manifest.xml
-          pushd ./libs/portable
-          pip3 install -r requirements.txt
-          # O programa interno vira ArcusDesk.exe: o pacote extrai para AppData\Local\arcusdesk\ArcusDesk.exe
-          # (sem o rastro "rustdesk" que o Defender associa a golpes) e a instalação já acha <APP_NAME>.exe.
-          mv ../../rustdesk/rustdesk.exe ../../rustdesk/ArcusDesk.exe
-          python3 ./generate.py -f ../../rustdesk/ -o . -e ../../rustdesk/ArcusDesk.exe
-          popd
-          mkdir -p ./SignOutput
-          mv ./target/release/rustdesk-portable-packer.exe ./SignOutput/arcusdesk-${{ env.VERSION }}-${{ matrix.job.arch }}.exe
+          # O programa principal passa a se chamar ArcusDesk.exe (a instalação do serviço procura <APP_NAME>.exe)
+          Move-Item ./rustdesk/rustdesk.exe ./rustdesk/ArcusDesk.exe
+          choco install innosetup -y --no-progress
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { $iscc = (Get-Command ISCC.exe).Source }
+          New-Item -ItemType Directory -Force -Path ./SignOutput | Out-Null
+          & $iscc "/DAppVersion=${{ env.VERSION }}" "/DSourceDir=${{ github.workspace }}\rustdesk" "/DOutputDir=${{ github.workspace }}\SignOutput" "${{ github.workspace }}\arcusdesk\windows\arcusdesk.iss"
+          if ($LASTEXITCODE -ne 0) { throw "ISCC falhou ($LASTEXITCODE)" }
+          Get-ChildItem ./SignOutput
 
       - name: Enviar exe para assinatura (SignPath)
         if: env.SIGNPATH_ATIVO == 'true'

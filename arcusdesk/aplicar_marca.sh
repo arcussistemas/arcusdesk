@@ -130,10 +130,10 @@ troca src/lang/pt_PT.rs '\("install_daemon_tip", "[^"]*"\)' \
 troca src/lang/en.rs '\("install_daemon_tip", "[^"]*"\)' \
   '("install_daemon_tip", "Optional: to let support reach this Mac at any time, even with ArcusDesk closed, click Install.")'
 troca src/lang/pt_BR.rs '\("install_tip", "[^"]*"\)' \
-  '("install_tip", "Pode usar sem instalar. Se o suporte precisar acessar este computador sempre, ou mexer em telas de administrador do Windows, clique em Instalar.")'
+  '("install_tip", "Opcional: para o suporte acessar este computador a qualquer hora, mesmo sem ninguém por perto, ou mexer em telas de administrador do Windows, clique em Instalar.")'
 troca src/lang/pt_PT.rs '\("install_tip", "[^"]*"\)' \
-  '("install_tip", "Pode usar sem instalar. Se o suporte precisar de aceder a este computador sempre, ou a ecrãs de administrador do Windows, clique em Instalar.")'
+  '("install_tip", "Opcional: para o suporte aceder a este computador a qualquer hora, mesmo sem ninguém por perto, ou a ecrãs de administrador do Windows, clique em Instalar.")'
 troca src/lang/en.rs '\("install_tip", "[^"]*"\)' \
-  '("install_tip", "You can use it without installing. If support needs to reach this computer at any time, or to handle Windows administrator prompts, click Install.")'
+  '("install_tip", "Optional: to let support reach this computer at any time, even with nobody around, or handle Windows administrator prompts, click Install.")'
 
 echo "Marca $ARCUSDESK_NOME aplicada (servidor $ARCUSDESK_SERVIDOR)."
