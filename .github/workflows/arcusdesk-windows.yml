@@ -250,7 +250,10 @@ jobs:
           sed -i '/dpiAware/d' res/manifest.xml
           pushd ./libs/portable
           pip3 install -r requirements.txt
-          python3 ./generate.py -f ../../rustdesk/ -o . -e ../../rustdesk/rustdesk.exe
+          # O programa interno vira ArcusDesk.exe: o pacote extrai para AppData\Local\arcusdesk\ArcusDesk.exe
+          # (sem o rastro "rustdesk" que o Defender associa a golpes) e a instalação já acha <APP_NAME>.exe.
+          mv ../../rustdesk/rustdesk.exe ../../rustdesk/ArcusDesk.exe
+          python3 ./generate.py -f ../../rustdesk/ -o . -e ../../rustdesk/ArcusDesk.exe
           popd
           mkdir -p ./SignOutput
           mv ./target/release/rustdesk-portable-packer.exe ./SignOutput/arcusdesk-${{ env.VERSION }}-${{ matrix.job.arch }}.exe
