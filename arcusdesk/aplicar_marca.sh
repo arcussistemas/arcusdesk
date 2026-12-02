@@ -104,6 +104,10 @@ troca "$W" '        copy_exe = copy_exe_cmd\(&src_exe, &exe, &path\)\?,\n       
         rename_exe = rename_exe_cmd(&src_exe, &path)?,
         import_config = get_import_config(&exe),'
 
+# Em "Aplicativos instalados" o editor aparece como a empresa, não como o nome do programa.
+troca "$W" 'reg add \{subkey\} /f /v Publisher /t REG_SZ /d \\"\{app_name\}\\"' \
+  'reg add {subkey} /f /v Publisher /t REG_SZ /d \"Arcus Tecnologia LTDA\"'
+
 # Card de instalação (modo portátil): cores Arcus e texto sem cara de erro.
 troca flutter/lib/desktop/pages/desktop_home_page.dart 'Color\.fromARGB\(255, 226, 66, 188\),' \
   'Color.fromARGB(255, 241, 97, 58),'
