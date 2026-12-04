@@ -2,7 +2,7 @@
 # Publica a página e os instaladores do ArcusDesk em https://arcusdesk.com.br
 # Uso: bash arcusdesk/publicar_site.sh 1.5.3
 # Pega do release arcusdesk-<versão> no GitHub:
-#   arcusdesk-<versão>-x86_64.exe    -> download/ArcusDesk.exe
+#   arcusdesk-<versão>-x86_64.exe    -> download/ArcusDesk-Instalador.exe (não pode ser ArcusDesk.exe: a instalação faz taskkill /IM ArcusDesk.exe e mataria o próprio instalador)
 #   arcusdesk-<versão>-aarch64.dmg   -> download/ArcusDesk-Mac-Apple.dmg
 #   arcusdesk-<versão>-x86_64.dmg    -> download/ArcusDesk-Mac-Intel.dmg
 # Antes de subir, copia o que está no ar para /root/backup_arcusdesk_site_<data>.
@@ -29,8 +29,8 @@ baixar() { # asset do release, nome publicado
   tamanho "$TMP/download/$2"
 }
 
-TAM_WIN=$(baixar "arcusdesk-$VERSAO-x86_64.exe" ArcusDesk.exe)
-ARQUIVOS="ArcusDesk.exe"
+TAM_WIN=$(baixar "arcusdesk-$VERSAO-x86_64.exe" ArcusDesk-Instalador.exe)
+ARQUIVOS="ArcusDesk-Instalador.exe"
 # O Mac entra quando os dois .dmg existirem no release; até lá a página sai só com o Windows.
 ASSETS=$(gh release view "arcusdesk-$VERSAO" -R "$REPO" --json assets --jq '.assets[].name')
 if grep -qx "arcusdesk-$VERSAO-aarch64.dmg" <<<"$ASSETS" && grep -qx "arcusdesk-$VERSAO-x86_64.dmg" <<<"$ASSETS"; then
@@ -55,5 +55,5 @@ cp "$SITE/logo.png" "$SITE/icone.png" "$SITE/favicon.png" "$SITE/og.jpg" "$TMP/"
 ssh "$HOST" "set -e; B=/root/backup_arcusdesk_site_\$(date +%Y%m%d_%H%M); mkdir -p \$B; cp -a $DESTINO/. \$B/; echo backup=\$B; install -d -m 755 $DESTINO/download"
 scp -q "$TMP/index.html" "$TMP/logo.png" "$TMP/icone.png" "$TMP/favicon.png" "$TMP/og.jpg" "$HOST:$DESTINO/"
 (cd "$TMP/download" && scp -q $ARQUIVOS SHA256SUMS "$HOST:$DESTINO/download/")
-ssh "$HOST" "chmod 644 $DESTINO/*.* $DESTINO/download/*; rm -rf $DESTINO/previa $DESTINO/logo.svg; cd $DESTINO/download && sha256sum -c SHA256SUMS"
+ssh "$HOST" "chmod 644 $DESTINO/*.* $DESTINO/download/*; rm -rf $DESTINO/previa $DESTINO/logo.svg $DESTINO/download/ArcusDesk.exe; cd $DESTINO/download && sha256sum -c SHA256SUMS"
 echo "Publicado: https://arcusdesk.com.br"
